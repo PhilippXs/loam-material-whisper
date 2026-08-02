@@ -2,9 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { SelectedProjects } from "../components/site/SelectedProjects";
 import { Testimonials } from "../components/site/Testimonials";
-import { ProjectCard } from "../components/site/ProjectCard";
 import { CTABand } from "../components/site/CTABand";
-import { projects } from "../components/site/projects";
 import heroImage from "../assets/hero-living-room.jpg";
 
 const title = "Studio Loam — Residential Interior Design in Thessaloniki";
@@ -69,27 +67,30 @@ function Index() {
         </div>
       </section>
 
+      <section className="border-b border-hairline">
+        <div className="mx-auto max-w-[1180px] px-6 py-20 md:py-24">
+          <Reveal>
+            <p className="label-mono text-brass-deep">About</p>
+            <h2 className="display-xl mt-5 max-w-[24ch] text-[26px] text-ink sm:text-[34px]">
+              Studio Loam began with a simple belief — that a home should be
+              built from the <em className="italic">material outward</em>.
+            </h2>
+            <p className="mt-6 max-w-[62ch] text-[15px] leading-[1.8] text-ink-soft">
+              Founded in Thessaloniki, we design residential interiors around the
+              texture and weight of real materials rather than passing trends. Plaster,
+              walnut, brass and wool set the tone before a single layout is drawn. The
+              result is a space that feels considered, quiet and enduring — one that
+              seems to have always belonged.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="w-full py-24">
         <SelectedProjects />
       </section>
 
       <Testimonials />
-
-      <section className="mx-auto max-w-[1180px] px-6 py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
-          <h2 className="display-xl text-[30px] text-ink sm:text-[38px]">Selected work</h2>
-          <Link to="/portfolio" className="label-mono text-brass-deep">
-            All nine projects →
-          </Link>
-        </div>
-        <div className="grid gap-10 md:grid-cols-3">
-          {projects.slice(0, 3).map((p, i) => (
-            <Reveal key={p.name} delay={i * 100}>
-              <ProjectCard project={p} index={i} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
 
       <CTABand
         heading="Have a space worth getting right?"
