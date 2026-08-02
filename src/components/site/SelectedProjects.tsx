@@ -36,8 +36,8 @@ const gridImages = [
     span: "col-span-1 row-span-1",
   },
   {
-    url: "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=500&q=80",
-    alt: "The Kapani Apartment - Plaster Detail",
+    url: "/projects/kapani-portrait.png",
+    alt: "The Kapani Apartment - Plaster Wall & Floor Lamp",
     span: "col-span-1 row-span-2",
   },
 
@@ -48,9 +48,9 @@ const gridImages = [
     span: "col-span-2 row-span-2",
   },
   {
-    url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
-    alt: "Villa Ambelokipi - Material Detail",
-    span: "col-span-2 row-span-1",
+    url: "/projects/ambelokipi-portrait.png",
+    alt: "Villa Ambelokipi - Entryway Detail",
+    span: "col-span-1 row-span-2",
   },
   {
     url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=500&q=80",
@@ -70,7 +70,7 @@ const gridImages = [
     span: "col-span-1 row-span-1",
   },
   {
-    url: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=500&q=80",
+    url: "/projects/merchant-portrait.png",
     alt: "The Merchant's House - Linen Bedding Detail",
     span: "col-span-1 row-span-2",
   },
@@ -82,9 +82,9 @@ const gridImages = [
     span: "col-span-2 row-span-2",
   },
   {
-    url: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=500&q=80",
-    alt: "The Olive Press House - Light Detail",
-    span: "col-span-2 row-span-1",
+    url: "/projects/olive-press-portrait.png",
+    alt: "The Olive Press House - Stone Wall & Shelf",
+    span: "col-span-1 row-span-2",
   },
   {
     url: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80",
@@ -95,18 +95,26 @@ const gridImages = [
 
 export function SelectedProjects() {
   return (
-    <div>
-      {/* Section Header */}
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
-        <h2 className="display-xl text-[30px] text-ink sm:text-[38px]">
-          Selected projects
-        </h2>
-        <p className="label-mono text-ink-soft">PORTFOLIO — REV. 04/2026</p>
+    <div className="w-full">
+      {/* Section Header — aligned to the narrower content container */}
+      <div className="mx-auto w-full max-w-[1180px] px-6">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
+          <h2 className="display-xl text-[30px] text-ink sm:text-[38px]">
+            Selected projects
+          </h2>
+          <p className="label-mono text-ink-soft">PORTFOLIO — REV. 04/2026</p>
+        </div>
       </div>
 
-      {/* Full-bleed mosaic grid */}
-      <div className="w-screen ml-[calc(50%-50vw)] mr-[calc(50%-50vw)] overflow-hidden">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 grid-flow-row-dense auto-rows-[150px] md:auto-rows-[200px]">
+      {/*
+        Near-full-bleed mosaic grid.
+        Uses w-full (100% of the section) instead of 100vw so it can never
+        exceed the visible viewport — 100vw would include the scrollbar width
+        and force a horizontal scrollbar. Small side gutters (px-6 -> px-12)
+        keep it off the true page edges while staying wider than the header.
+      */}
+      <div className="mx-auto w-full max-w-[1600px] px-6 md:px-10 lg:px-12">
+        <div className="grid w-full grid-cols-2 md:grid-cols-4 gap-3 grid-flow-row-dense auto-rows-[150px] md:auto-rows-[200px]">
           {gridImages.map((img, idx) => (
             <Reveal key={idx} delay={idx * 60} className={img.span}>
               <div className="w-full h-full overflow-hidden">
@@ -122,21 +130,23 @@ export function SelectedProjects() {
         </div>
       </div>
 
-      {/* Projects details listed below */}
-      <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 pt-12 border-t border-hairline">
-        {selectedProjects.map((p, i) => (
-          <Reveal key={p.num} delay={i * 90}>
-            <div>
-              <p className="label-mono text-brass-deep">{p.num}</p>
-              <h3 className="display-xl mt-2 text-[24px] md:text-[28px] text-ink leading-tight">
-                {p.title}
-              </h3>
-              <p className="mt-3 font-mono text-[11.5px] leading-[1.7] text-ink-soft">
-                {p.desc}
-              </p>
-            </div>
-          </Reveal>
-        ))}
+      {/* Projects details listed below — aligned to the narrower content container */}
+      <div className="mx-auto w-full max-w-[1180px] px-6">
+        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 pt-12 border-t border-hairline">
+          {selectedProjects.map((p, i) => (
+            <Reveal key={p.num} delay={i * 90}>
+              <div>
+                <p className="label-mono text-brass-deep">{p.num}</p>
+                <h3 className="display-xl mt-2 text-[24px] md:text-[28px] text-ink leading-tight">
+                  {p.title}
+                </h3>
+                <p className="mt-3 font-mono text-[11.5px] leading-[1.7] text-ink-soft">
+                  {p.desc}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </div>
   );
