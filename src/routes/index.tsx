@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { SelectedProjects } from "../components/site/SelectedProjects";
-import { TextureBlock } from "../components/site/TextureBlock";
+import { Testimonials } from "../components/site/Testimonials";
 import { ProjectCard } from "../components/site/ProjectCard";
 import { CTABand } from "../components/site/CTABand";
 import { projects } from "../components/site/projects";
@@ -73,31 +73,7 @@ function Index() {
         <SelectedProjects />
       </section>
 
-      <section className="border-y border-hairline bg-plaster-deep">
-        <div className="mx-auto grid max-w-[1180px] items-center gap-14 px-6 py-24 md:grid-cols-2">
-          <Reveal>
-            <TextureBlock texture="moss" ratio="1 / 1" label="Moss-toned material study" />
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="label-mono text-brass-deep">Philosophy</p>
-            <h2 className="display-xl mt-5 text-[30px] text-ink sm:text-[40px]">
-              We design rooms around what they're made of, not what they look like{" "}
-              <em className="italic">in a photograph</em>
-            </h2>
-            <p className="mt-6 max-w-[52ch] text-[16px] leading-[1.8] text-ink-soft">
-              Most projects start with a mood board. Ours start with a materials board — the
-              actual plaster sample, the actual brass pull, the actual weight of the fabric in
-              your hand. Everything downstream follows from those decisions rather than a trend.
-            </p>
-            <Link
-              to="/about"
-              className="label-mono mt-8 inline-block border-b border-brass pb-1 text-brass-deep"
-            >
-              More about the studio
-            </Link>
-          </Reveal>
-        </div>
-      </section>
+      <Testimonials />
 
       <section className="mx-auto max-w-[1180px] px-6 py-24">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
