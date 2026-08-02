@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
-import { TextureBlock } from "../components/site/TextureBlock";
 import { MaterialIndex } from "../components/site/MaterialIndex";
+import { TextureBlock } from "../components/site/TextureBlock";
 import { ProjectCard } from "../components/site/ProjectCard";
 import { CTABand } from "../components/site/CTABand";
 import { projects } from "../components/site/projects";
+import heroImage from "../assets/hero-living-room.jpg";
 
 const title = "Studio Loam — Residential Interior Design in Thessaloniki";
 const description =
@@ -25,34 +26,50 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="border-b border-hairline">
-        <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-[1.05fr_0.95fr] md:pt-24">
-          <Reveal>
-            <p className="label-mono text-brass-deep">
+      <section className="relative flex min-h-[90vh] w-full items-center justify-center overflow-hidden border-b border-hairline">
+        <img
+          src={heroImage}
+          alt="Warm luxury living room with lime plaster walls, walnut joinery, brass lighting and bouclé upholstery"
+          width={1920}
+          height={1280}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.15))",
+          }}
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-col items-center px-6 pb-20 pt-32 text-center md:pt-40">
+          <Reveal className="flex flex-col items-center">
+            <p className="label-mono text-paper/80">
               Residential Interior Design — Est. Thessaloniki
             </p>
-            <h1 className="display-xl mt-7 text-[38px] text-ink sm:text-[56px] lg:text-[68px]">
-              Homes that feel like they were <em className="italic">always there</em>
+            <h1 className="display-xl mt-7 text-[34px] text-paper sm:text-[54px] lg:text-[68px]">
+              Homes that feel like they were
+              <br />
+              <em className="italic">always there</em>
             </h1>
-            <p className="mt-7 max-w-[52ch] text-[16px] leading-[1.8] text-ink-soft">
+            <p className="mt-7 max-w-[560px] text-[16px] leading-[1.8] text-paper/85">
               We design from the material outward — plaster, walnut, brass, wool — so every
               room carries weight, warmth, and a sense of having been lived in before you
               arrived.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/portfolio" className="btn-base btn-solid">
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <Link
+                to="/portfolio"
+                className="btn-base border border-paper bg-paper text-ink transition-colors hover:border-brass hover:bg-brass hover:text-paper"
+              >
                 View the Portfolio
               </Link>
-              <Link to="/services" className="btn-base btn-outline">
+              <Link
+                to="/services"
+                className="btn-base border border-paper/70 text-paper transition-colors hover:bg-paper/15"
+              >
                 Our Services
               </Link>
             </div>
-          </Reveal>
-          <Reveal delay={140}>
-            <TextureBlock texture="walnut" ratio="4 / 5" label="Walnut and plaster study" />
-            <p className="label-mono mt-3 text-ink-soft">
-              Fig. 01 — Walnut, lime plaster, low winter light
-            </p>
           </Reveal>
         </div>
       </section>

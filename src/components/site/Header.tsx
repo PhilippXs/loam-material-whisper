@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 
 const nav = [
@@ -11,11 +11,22 @@ const nav = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const overlay = pathname === "/";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-plaster/95 backdrop-blur">
+    <header
+      className={
+        overlay
+          ? "absolute inset-x-0 top-0 z-50 border-b border-paper/15 bg-transparent"
+          : "sticky top-0 z-50 border-b border-hairline bg-plaster/95 backdrop-blur"
+      }
+    >
       <div className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-4 md:flex md:justify-between">
-        <Link to="/" className="min-w-0 truncate font-mono text-[13px] uppercase tracking-[0.22em] text-ink">
+        <Link
+          to="/"
+          className={`min-w-0 truncate font-mono text-[13px] uppercase tracking-[0.22em] ${overlay ? "text-paper" : "text-ink"}`}
+        >
           Studio <span className="font-display italic tracking-normal text-[17px]">Loam</span>
         </Link>
 
@@ -24,21 +35,24 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="label-mono text-ink-soft transition-colors hover:text-brass-deep"
-              activeProps={{ className: "label-mono text-ink" }}
+              className={`label-mono transition-colors ${overlay ? "text-paper/75 hover:text-brass" : "text-ink-soft hover:text-brass-deep"}`}
+              activeProps={{ className: `label-mono ${overlay ? "text-paper" : "text-ink"}` }}
               activeOptions={{ exact: n.to === "/" }}
             >
               {n.label}
             </Link>
           ))}
-          <Link to="/contact" className="btn-base btn-solid">
+          <Link
+            to="/contact"
+            className={overlay ? "btn-base border border-paper/70 text-paper transition-colors hover:bg-paper hover:text-ink" : "btn-base btn-solid"}
+          >
             Start a Project
           </Link>
         </nav>
 
         <button
           onClick={() => setOpen(true)}
-          className="label-mono shrink-0 border border-hairline px-3 py-2 text-ink md:hidden"
+          className={`label-mono shrink-0 border px-3 py-2 md:hidden ${overlay ? "border-paper/50 text-paper" : "border-hairline text-ink"}`}
           aria-label="Open menu"
         >
           Menu
