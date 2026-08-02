@@ -70,18 +70,18 @@ function Index() {
 
       <section className="border-b border-hairline">
         <div className="mx-auto max-w-[1180px] px-6 py-20 md:py-24">
-          <Reveal>
-            <p className="label-mono text-brass-deep">About</p>
+          <Reveal className="mx-auto flex max-w-[62ch] flex-col items-center text-center">
+            <p className="label-mono text-brass-deep">About Us</p>
             <h2 className="display-xl mt-5 max-w-[24ch] text-[26px] text-ink sm:text-[34px]">
               Studio Loam began with a simple belief — that a home should be
               built from the <em className="italic">material outward</em>.
             </h2>
-            <p className="mt-6 max-w-[62ch] text-[15px] leading-[1.8] text-ink-soft">
-              Founded in Thessaloniki, we design residential interiors around the
-              texture and weight of real materials rather than passing trends. Plaster,
-              walnut, brass and wool set the tone before a single layout is drawn. The
-              result is a space that feels considered, quiet and enduring — one that
-              seems to have always belonged.
+            <p className="mt-6 text-[15px] leading-[1.8] text-ink-soft">
+              We design residential interiors around the texture and weight of
+              real materials rather than passing trends. Plaster, walnut, brass
+              and wool set the tone before a single layout is drawn. The result is
+              a space that feels considered, quiet and enduring — one that seems to
+              have always belonged.
             </p>
           </Reveal>
         </div>
