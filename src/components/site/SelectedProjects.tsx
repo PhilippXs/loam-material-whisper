@@ -38,24 +38,24 @@ const gridImages = [
   {
     url: "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=500&q=80",
     alt: "The Kapani Apartment - Plaster Detail",
-    span: "col-span-1 row-span-1",
+    span: "col-span-1 row-span-2",
   },
 
   // Project 02 (Villa Ambelokipi)
   {
     url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80",
     alt: "Villa Ambelokipi - Kitchen",
-    span: "col-span-1 row-span-1",
+    span: "col-span-2 row-span-2",
   },
   {
     url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
     alt: "Villa Ambelokipi - Material Detail",
-    span: "col-span-1 row-span-1",
+    span: "col-span-2 row-span-1",
   },
   {
     url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=500&q=80",
     alt: "Villa Ambelokipi - Chair Detail",
-    span: "col-span-2 row-span-1",
+    span: "col-span-1 row-span-1",
   },
 
   // Project 03 (The Merchant's House)
@@ -72,7 +72,7 @@ const gridImages = [
   {
     url: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=500&q=80",
     alt: "The Merchant's House - Linen Bedding Detail",
-    span: "col-span-1 row-span-1",
+    span: "col-span-1 row-span-2",
   },
 
   // Project 04 (The Olive Press House)
@@ -89,7 +89,7 @@ const gridImages = [
   {
     url: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80",
     alt: "The Olive Press House - Stone Plaster Detail",
-    span: "col-span-2 row-span-1",
+    span: "col-span-1 row-span-1",
   },
 ];
 
@@ -104,20 +104,22 @@ export function SelectedProjects() {
         <p className="label-mono text-ink-soft">PORTFOLIO — REV. 04/2026</p>
       </div>
 
-      {/* Continuous flowing masonry grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 auto-rows-[120px] md:auto-rows-[160px]">
-        {gridImages.map((img, idx) => (
-          <Reveal key={idx} delay={idx * 60} className={img.span}>
-            <div className="w-full h-full overflow-hidden">
-              <img
-                src={img.url}
-                alt={img.alt}
-                className="w-full h-full object-cover transition-all duration-500 hover:scale-[1.03] hover:opacity-90"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
-        ))}
+      {/* Full-bleed mosaic grid */}
+      <div className="w-screen ml-[calc(50%-50vw)] mr-[calc(50%-50vw)] overflow-hidden">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 grid-flow-row-dense auto-rows-[150px] md:auto-rows-[200px]">
+          {gridImages.map((img, idx) => (
+            <Reveal key={idx} delay={idx * 60} className={img.span}>
+              <div className="w-full h-full overflow-hidden">
+                <img
+                  src={img.url}
+                  alt={img.alt}
+                  className="w-full h-full object-cover transition-all duration-500 hover:scale-[1.03] hover:opacity-90"
+                  loading="lazy"
+                />
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
 
       {/* Projects details listed below */}
