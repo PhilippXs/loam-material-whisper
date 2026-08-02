@@ -69,7 +69,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] px-6 py-24">
+      <section className="w-full py-24">
         <SelectedProjects />
       </section>
 
