@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { SelectedProjects } from "../components/site/SelectedProjects";
 import { Testimonials } from "../components/site/Testimonials";
+import { BeforeAfter } from "../components/site/BeforeAfter";
 import { CTABand } from "../components/site/CTABand";
 import heroImage from "../assets/hero-living-room.jpg";
 
@@ -91,6 +92,8 @@ function Index() {
       </section>
 
       <Testimonials />
+
+      <BeforeAfter />
 
       <CTABand
         heading="Have a space worth getting right?"
