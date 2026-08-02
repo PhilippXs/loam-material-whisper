@@ -1,24 +1,112 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Reveal } from "../components/site/Reveal";
+import { TextureBlock } from "../components/site/TextureBlock";
+import { MaterialIndex } from "../components/site/MaterialIndex";
+import { ProjectCard } from "../components/site/ProjectCard";
+import { CTABand } from "../components/site/CTABand";
+import { projects } from "../components/site/projects";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Studio Loam — Residential Interior Design in Thessaloniki";
+const description =
+  "Homes designed from the material outward — plaster, walnut, brass and wool. Studio Loam is a residential interior design studio in Thessaloniki, Greece.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <>
+      <section className="border-b border-hairline">
+        <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-[1.05fr_0.95fr] md:pt-24">
+          <Reveal>
+            <p className="label-mono text-brass-deep">
+              Residential Interior Design — Est. Thessaloniki
+            </p>
+            <h1 className="display-xl mt-7 text-[38px] text-ink sm:text-[56px] lg:text-[68px]">
+              Homes that feel like they were <em className="italic">always there</em>
+            </h1>
+            <p className="mt-7 max-w-[52ch] text-[16px] leading-[1.8] text-ink-soft">
+              We design from the material outward — plaster, walnut, brass, wool — so every
+              room carries weight, warmth, and a sense of having been lived in before you
+              arrived.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link to="/portfolio" className="btn-base btn-solid">
+                View the Portfolio
+              </Link>
+              <Link to="/services" className="btn-base btn-outline">
+                Our Services
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={140}>
+            <TextureBlock texture="walnut" ratio="4 / 5" label="Walnut and plaster study" />
+            <p className="label-mono mt-3 text-ink-soft">
+              Fig. 01 — Walnut, lime plaster, low winter light
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1180px] px-6 py-24">
+        <MaterialIndex />
+      </section>
+
+      <section className="border-y border-hairline bg-plaster-deep">
+        <div className="mx-auto grid max-w-[1180px] items-center gap-14 px-6 py-24 md:grid-cols-2">
+          <Reveal>
+            <TextureBlock texture="moss" ratio="1 / 1" label="Moss-toned material study" />
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="label-mono text-brass-deep">Philosophy</p>
+            <h2 className="display-xl mt-5 text-[30px] text-ink sm:text-[40px]">
+              We design rooms around what they're made of, not what they look like{" "}
+              <em className="italic">in a photograph</em>
+            </h2>
+            <p className="mt-6 max-w-[52ch] text-[16px] leading-[1.8] text-ink-soft">
+              Most projects start with a mood board. Ours start with a materials board — the
+              actual plaster sample, the actual brass pull, the actual weight of the fabric in
+              your hand. Everything downstream follows from those decisions rather than a trend.
+            </p>
+            <Link
+              to="/about"
+              className="label-mono mt-8 inline-block border-b border-brass pb-1 text-brass-deep"
+            >
+              More about the studio
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1180px] px-6 py-24">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
+          <h2 className="display-xl text-[30px] text-ink sm:text-[38px]">Selected work</h2>
+          <Link to="/portfolio" className="label-mono text-brass-deep">
+            All nine projects →
+          </Link>
+        </div>
+        <div className="grid gap-10 md:grid-cols-3">
+          {projects.slice(0, 3).map((p, i) => (
+            <Reveal key={p.name} delay={i * 100}>
+              <ProjectCard project={p} index={i} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <CTABand
+        heading="Have a space worth getting right?"
+        body="Tell us about the rooms, the constraints and the timeline. We'll tell you honestly whether we're the right studio for it."
       />
-    </div>
+    </>
   );
 }
