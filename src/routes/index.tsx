@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
-import { MaterialIndex } from "../components/site/MaterialIndex";
+import { SelectedProjects } from "../components/site/SelectedProjects";
 import { TextureBlock } from "../components/site/TextureBlock";
 import { ProjectCard } from "../components/site/ProjectCard";
 import { CTABand } from "../components/site/CTABand";
@@ -70,7 +70,7 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-[1180px] px-6 py-24">
-        <MaterialIndex />
+        <SelectedProjects />
       </section>
 
       <section className="border-y border-hairline bg-plaster-deep">
