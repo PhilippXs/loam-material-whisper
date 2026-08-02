@@ -51,11 +51,6 @@ function Index() {
               <br />
               <em className="italic">always there</em>
             </h1>
-            <p className="mt-7 max-w-[560px] text-[16px] leading-[1.8] text-paper/85">
-              We design from the material outward — plaster, walnut, brass, wool — so every
-              room carries weight, warmth, and a sense of having been lived in before you
-              arrived.
-            </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Link
                 to="/portfolio"
